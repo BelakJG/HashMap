@@ -23,7 +23,23 @@ class HashMap
 
     bucket = buckets[index]
     @load += 1 unless bucket.key?(key)
-    bucket[key] = value
+    if @load > (capacity * load_factor)
+      rebuild_map
+      set(key, value)
+    else
+      bucket[key] = value
+    end
+  end
+
+  def rebuild_map
+    map_entries = entries
+    @capacity *= 2
+    @load = 0
+    @buckets = Array.new(capacity) { {} }
+
+    map_entries.each do |entry|
+      set(entry[0], entry[1])
+    end
   end
 
   def get(key)

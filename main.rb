@@ -13,5 +13,6 @@ hash_map.set('ice cream', 'white')
 hash_map.set('jacket', 'blue')
 hash_map.set('kite', 'pink')
 hash_map.set('lion', 'golden')
-p hash_map.length
+p hash_map.entries
+hash_map.set('moon', 'silver')
 p hash_map.entries
